@@ -1,0 +1,357 @@
+================================================================================
+  TRADING ANALYTICS DASHBOARD - EXECUTION GUIDE
+================================================================================
+
+PROJECT: Real-Time Cryptocurrency Trading Analytics Platform
+DEVELOPER: Ashok
+SUBMISSION: Quant Developer Assignment - GemsCap Global Analyst
+DATE: November 2025
+
+================================================================================
+QUICK START (3 COMMANDS)
+================================================================================
+
+1. Install dependencies:
+   pip install -r requirements.txt
+
+2. Run the application:
+   streamlit run app.py
+
+3. Open browser:
+   http://localhost:8501
+
+The application will start immediately and open in your default browser.
+
+================================================================================
+SYSTEM REQUIREMENTS
+================================================================================
+
+✅ Python 3.8 or higher
+✅ Internet connection (for Binance WebSocket)
+✅ 500 MB free disk space
+✅ 2 GB RAM minimum
+✅ Modern web browser (Chrome, Firefox, Edge, Safari)
+
+Operating Systems:
+- Windows 10/11
+- macOS 10.14+
+- Linux (Ubuntu 18.04+, Debian, CentOS)
+
+================================================================================
+DETAILED SETUP INSTRUCTIONS
+================================================================================
+
+STEP 1: Verify Python Installation
+-----------------------------------
+Command:
+  python --version
+
+Expected Output:
+  Python 3.8.x or higher
+
+If Python not installed:
+  Download from https://www.python.org/downloads/
+
+
+STEP 2: Clone/Download Project
+-------------------------------
+Option A - Git Clone:
+  git clone https://github.com/YOUR_USERNAME/quant-developer-assignment.git
+  cd quant-developer-assignment
+
+Option B - Download ZIP:
+  1. Download ZIP from GitHub
+  2. Extract to desired location
+  3. Open terminal in extracted folder
+
+
+STEP 3: Install Dependencies
+-----------------------------
+Command:
+  pip install -r requirements.txt
+
+This installs:
+  - streamlit (web framework)
+  - pandas, numpy (data processing)
+  - plotly (interactive charts)
+  - websocket-client (real-time data)
+  - scikit-learn, scipy, statsmodels (analytics)
+  - sqlalchemy (database)
+
+Installation time: 2-3 minutes
+Download size: ~200 MB
+
+
+STEP 4: Run Application
+------------------------
+Command:
+  streamlit run app.py
+
+Expected Output:
+  You can now view your Streamlit app in your browser.
+  Local URL: http://localhost:8501
+  Network URL: http://192.168.x.x:8501
+
+The browser should open automatically.
+If not, manually navigate to: http://localhost:8501
+
+
+STEP 5: Using the Dashboard
+----------------------------
+1. SIDEBAR CONFIGURATION:
+   - Select trading pairs (BTCUSDT, ETHUSDT recommended)
+   - Choose timeframe (1min default)
+   - Click green "▶️ Start" button
+
+2. WAIT FOR DATA COLLECTION:
+   - Status changes to "🟢 Running"
+   - Wait 2-3 minutes for initial data
+   - Live prices will appear first
+   - Charts populate after sufficient data
+
+3. EXPLORE FEATURES:
+   - Summary Statistics: Price ranges, volumes, changes
+   - Price Charts: Interactive candlestick charts
+   - Pairs Analytics: Spread, z-score, correlation
+   - Alerts: Set custom threshold alerts
+   - Data Export: Download CSV files
+
+================================================================================
+FEATURE WALKTHROUGH
+================================================================================
+
+1. LIVE PRICE MONITORING
+   ------------------------
+   - Real-time price updates every 2 seconds
+   - Displays current BTC and ETH prices
+   - Shows total ticks collected
+
+2. SUMMARY STATISTICS
+   -------------------
+   - Total ticks received
+   - Price range (min-max)
+   - Average volume
+   - 1-hour price change percentage
+
+3. PRICE CHARTS
+   ------------
+   - Interactive candlestick charts
+   - Zoom: Click and drag
+   - Pan: Hold Shift + drag
+   - Hover: See exact OHLC values
+   - View data table: Expand section
+
+4. PAIRS TRADING ANALYTICS
+   ------------------------
+   - Hedge Ratio: OLS regression coefficient
+   - Current Spread: Price difference
+   - Z-Score: Standardized spread (trading signal)
+   - Correlation: Asset relationship strength
+   - ADF Test: Stationarity check
+
+   Trading Signals:
+   - Z-Score > 2: Overbought (sell signal)
+   - Z-Score < -2: Oversold (buy signal)
+   - |Z-Score| < 0.5: Neutral
+
+5. CORRELATION HEATMAP
+   --------------------
+   - Visual correlation matrix
+   - Green: Positive correlation
+   - Red: Negative correlation
+   - Hover for exact values
+
+6. ALERTS
+   -------
+   - Enable/disable alerts
+   - Set z-score threshold
+   - View alert history
+   - Real-time notifications
+
+7. DATA EXPORT
+   -----------
+   - Export to CSV button
+   - Downloads tick data
+   - Includes timestamps, prices, volumes
+
+================================================================================
+TROUBLESHOOTING
+================================================================================
+
+ISSUE: "Module not found" error
+SOLUTION:
+  pip install --upgrade -r requirements.txt
+
+ISSUE: "Address already in use" (port 8501)
+SOLUTION:
+  Option 1: Close other Streamlit instances
+  Option 2: Use different port:
+    streamlit run app.py --server.port 8502
+
+ISSUE: WebSocket connection fails
+SOLUTION:
+  1. Check internet connection
+  2. Verify https://binance.com is accessible
+  3. Disable VPN/proxy if active
+  4. Wait 30 seconds and click Start again
+
+ISSUE: No data appears in charts
+SOLUTION:
+  - This is NORMAL for first 2-3 minutes
+  - Verify "🟢 Running" status in sidebar
+  - Check terminal for incoming tick messages
+  - Wait for at least 10 candlesticks to form
+
+ISSUE: Charts show but no pairs analytics
+SOLUTION:
+  - Need minimum 20 bars for pairs trading
+  - Wait 5-10 minutes for data accumulation
+  - Try different timeframe (1min collects faster)
+
+ISSUE: "Database is locked" error
+SOLUTION:
+  1. Stop application (Ctrl+C in terminal)
+  2. Delete data/trading_data.db
+  3. Restart: streamlit run app.py
+
+ISSUE: High CPU usage
+SOLUTION:
+  - Normal during data collection
+  - Select fewer trading pairs
+  - Use longer timeframe (5min vs 1s)
+
+================================================================================
+STOPPING THE APPLICATION
+================================================================================
+
+Method 1 - Terminal:
+  Press Ctrl+C
+
+Method 2 - Close Browser:
+  Close tab (app continues running)
+  Go to terminal and press Ctrl+C
+
+NOTE: Data is saved in SQLite database
+      Restart anytime without losing historical data
+
+================================================================================
+FILE STRUCTURE
+================================================================================
+
+project/
+├── app.py                    # Main Streamlit application
+├── requirements.txt          # Python dependencies
+├── README.md                 # Project documentation
+├── AI_USAGE.md              # AI transparency document
+├── RUN_INSTRUCTIONS.txt     # This file
+├── architecture.drawio      # System diagram (editable)
+├── architecture.png         # System diagram (image)
+│
+├── backend/
+│   ├── websocket_receiver.py    # Binance WebSocket client
+│   ├── database.py              # SQLite data storage
+│   └── analytics_engine.py      # Trading analytics
+│
+├── data/
+│   └── trading_data.db          # SQLite database (auto-created)
+│
+└── logs/
+    └── (log files)              # Application logs (auto-created)
+
+================================================================================
+TECHNICAL SPECIFICATIONS
+================================================================================
+
+DATA SOURCE:
+- Binance WebSocket API
+- Real-time trade streams
+- URL: wss://stream.binance.com:9443/stream
+
+DATA STORAGE:
+- SQLite file-based database
+- Location: data/trading_data.db
+- Indexed by symbol and timestamp
+
+ANALYTICS:
+- Hedge Ratio: OLS Linear Regression
+- Z-Score: (Spread - Mean) / StdDev
+- Correlation: Pearson correlation coefficient
+- ADF Test: Augmented Dickey-Fuller (statsmodels)
+
+UPDATE FREQUENCY:
+- Live prices: Every 2 seconds
+- Charts: Every 2 seconds (if running)
+- Database: Bulk insert every 10 ticks
+
+================================================================================
+PERFORMANCE NOTES
+================================================================================
+
+- First charts appear after: 2-3 minutes
+- Pairs analytics available after: 5-10 minutes
+- Optimal data collection time: 15-30 minutes
+- Database grows: ~1 MB per 10 minutes
+- Memory usage: ~200-300 MB RAM
+
+================================================================================
+SECURITY & PRIVACY
+================================================================================
+
+✅ No API keys required (uses public Binance data)
+✅ No personal data collected
+✅ All data stored locally
+✅ No external connections except Binance
+✅ Open source - inspect all code
+
+================================================================================
+SUPPORT & DOCUMENTATION
+================================================================================
+
+Full Documentation: README.md
+Architecture Details: ARCHITECTURE.md (if included)
+AI Usage: AI_USAGE.md
+Code Repository: [GitHub URL]
+Live Demo: [Streamlit Cloud URL]
+
+For questions during evaluation:
+- Check README.md for detailed explanations
+- Review code comments for implementation details
+- Run test scenarios described in documentation
+
+================================================================================
+EVALUATION QUICK TEST
+================================================================================
+
+To verify all features work (5-minute test):
+
+1. Start app: streamlit run app.py
+2. Click "▶️ Start" in sidebar
+3. Wait 3 minutes
+4. Verify:
+   ✅ Live prices update
+   ✅ Summary statistics show data
+   ✅ Candlestick charts appear
+   ✅ Enable alerts and check they trigger
+   ✅ Export CSV works
+5. Wait 7 more minutes (10 total)
+6. Verify:
+   ✅ Pairs analytics show hedge ratio
+   ✅ Z-score plot visible
+   ✅ Correlation heatmap displays
+   ✅ ADF test results appear
+
+================================================================================
+CONTACT INFORMATION
+================================================================================
+
+Developer: Ashok
+Email:ashokmeher2001@gmail.com
+
+
+Submitted for: Quant Developer Position
+Company: GemsCap Global Analyst Pvt. Ltd.
+Date: November 2025
+
+================================================================================
+THANK YOU FOR REVIEWING THIS PROJECT!
+================================================================================
